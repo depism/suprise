@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💚 برای تو 🩷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap');
+
+        :root {
+            --green: #2d8a4e;
+            --green-light: #4ade80;
+            --green-dark: #166534;
+            --pink: #ec4899;
+            --pink-light: #f9a8d4;
+            --pink-dark: #be185d;
+            --bg: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+
+        /* LOGIN */
+        #login-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #0a1a0a 100%);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #login-screen.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .login-container {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-heart {
+            font-size: 80px;
+            animation: heartPulse 1.5s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .login-title {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--green-light), var(--pink), var(--green-light));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        .login-subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .password-input {
+            width: 280px;
+            padding: 15px 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+            transition: all 0.4s ease;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        .password-input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.3);
+        }
+
+        .password-input::placeholder {
+            letter-spacing: 1px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 12px 50px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--green), var(--pink));
+            color: white;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+        }
+
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: btnShine 3s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .login-error {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .login-error.show {
+            opacity: 1;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .login-particles {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .login-particle {
+            position: absolute;
+            font-size: 20px;
+            animation: floatParticle linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* MAIN SITE */
+        #main-site { display: none; }
+
+        #main-site.visible {
+            display: block;
+            animation: fadeInSite 1s ease;
+        }
+
+        @keyframes fadeInSite {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .f-heart {
+            position: absolute;
+            font-size: 18px;
+            animation: floatUp linear infinite;
+            opacity: 0.15;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 30% 50%, rgba(45, 138, 78, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 50%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                        var(--bg);
+        }
+
+        .hero-glow-1, .hero-glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: glowMove 8s ease-in-out infinite alternate;
+        }
+
+        .hero-glow-1 {
+            width: 400px; height: 400px;
+            background: rgba(45, 138, 78, 0.2);
+            top: 10%; left: 10%;
+        }
+
+        .hero-glow-2 {
+            width: 350px; height: 350px;
+            background: rgba(236, 72, 153, 0.2);
+            bottom: 10%; right: 10%;
+            animation-delay: -4s;
+        }
+
+        @keyframes glowMove {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -30px) scale(1.3); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-emoji {
+            font-size: 100px;
+            animation: heartPulse 2s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .green { color: var(--green-light); }
+        .hero-title .pink { color: var(--pink); }
+        .hero-title .white { color: #fff; }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 3vw, 22px);
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 2;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px; height: 50px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 50%;
+            transform: translateX(-50%);
+            width: 4px; height: 10px;
+            background: var(--pink);
+            border-radius: 2px;
+            animation: scrollDot 2s infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        section {
+            padding: 80px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-light), var(--pink));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* LOVE LETTERS */
+        .love-letters {
+            background: linear-gradient(180deg, var(--bg) 0%, #0d1a0d 50%, var(--bg) 100%);
+        }
+
+        .letters-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .letter-card {
+            background: linear-gradient(135deg, rgba(45, 138, 78, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.15);
+        }
+
+        .letter-icon { font-size: 40px; margin-bottom: 20px; }
+
+        .letter-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--pink-light);
+            margin-bottom: 15px;
+        }
+
+        .letter-text {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 2.2;
+            font-weight: 300;
+        }
+
+        .letter-card:nth-child(even) .letter-title {
+            color: var(--green-light);
+        }
+
+        /* GALLERY */
+        .gallery {
+            background: linear-gradient(180deg, var(--bg) 0%, #1a0a15 50%, var(--bg) 100%);
+        }
+
+        .gallery-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover { transform: scale(1.03); }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            padding: 30px 20px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+
+        .gallery-caption {
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .gallery-item-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: border-color 0.5s;
+            pointer-events: none;
+        }
+
+        .gallery-item:hover .gallery-item-border {
+            border-color: var(--pink);
+        }
+
+        /* REASONS */
+        .reasons {
+            background: linear-gradient(180deg, var(--bg) 0%, #0a1510 50%, var(--bg) 100%);
+        }
+
+        .reasons-list {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .reason-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px 30px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .reason-item:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--green-light);
+            transform: translateX(-10px);
+            box-shadow: 5px 0 30px rgba(74, 222, 128, 0.1);
+        }
+
+        .reason-number {
+            min-width: 45px; height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        .reason-text {
+            color: #ddd;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* POEM */
+        .poem-section {
+            background: linear-gradient(180deg, var(--bg) 0%, #150a1a 50%, var(--bg) 100%);
+            text-align: center;
+        }
+
+        .poem-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(45,138,78,0.08), rgba(236,72,153,0.08));
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 50px 40px;
+            position: relative;
+        }
+
+        .poem-box::before, .poem-box::after {
+            content: '"';
+            position: absolute;
+            font-size: 120px;
+            font-family: serif;
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .poem-box::before {
+            top: 10px; right: 20px;
+            color: var(--green-light);
+        }
+
+        .poem-box::after {
+            bottom: -30px; left: 20px;
+            color: var(--pink);
+        }
+
+        .poem-line {
+            font-size: 20px;
+            color: #e0e0e0;
+            line-height: 2.5;
+            font-weight: 300;
+        }
+
+        .poem-line .highlight-green { color: var(--green-light); font-weight: 500; }
+        .poem-line .highlight-pink { color: var(--pink-light); font-weight: 500; }
+
+        /* PROMISES */
+        .promise-section {
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .promise-cards {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .promise-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 35px 25px;
+            transition: all 0.4s ease;
+        }
+
+        .promise-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.06); }
+        .promise-card:nth-child(1):hover { border-color: var(--green-light); box-shadow: 0 10px 40px rgba(74,222,128,0.1); }
+        .promise-card:nth-child(2):hover { border-color: var(--pink); box-shadow: 0 10px 40px rgba(236,72,153,0.1); }
+        .promise-card:nth-child(3):hover { border-color: var(--green-light); box-shadow: 0 10px 40px rgba(74,222,128,0.1); }
+
+        .promise-emoji { font-size: 45px; margin-bottom: 15px; }
+
+        .promise-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .promise-text {
+            color: #999;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* COUNTER */
+        .counter-section {
+            background: linear-gradient(180deg, var(--bg), #0d0a15, var(--bg));
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .counter-label {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .counter-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .counter-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 20px 25px;
+            min-width: 90px;
+        }
+
+        .counter-number {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--green-light), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .counter-unit {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .counter-message {
+            font-size: 16px;
+            color: #aaa;
+            line-height: 2;
+            margin-top: 20px;
+        }
+
+        .counter-date {
+            color: var(--pink-light);
+            font-size: 14px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, var(--bg), #0a0a0a);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-heart {
+            font-size: 60px;
+            animation: heartPulse 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--green-light), var(--pink), var(--green-light));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .footer-sub {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* MUSIC */
+        .music-btn {
+            position: fixed;
+            bottom: 25px; right: 25px;
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--pink));
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 25px rgba(236, 72, 153, 0.3);
+            transition: transform 0.3s;
+            color: white;
+        }
+
+        .music-btn:hover { transform: scale(1.1); }
+
+        .music-btn.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 5px 25px rgba(236, 72, 153, 0.3); }
+            50% { box-shadow: 0 5px 40px rgba(236, 72, 153, 0.8); }
+        }
+
+        .music-info {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 18px;
+            border-radius: 25px;
+            color: white;
+            font-size: 13px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s;
+            pointer-events: none;
+        }
+
+        .music-info.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .lightbox.active { display: flex; }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(236, 72, 153, 0.3);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .password-input { width: 240px; }
+            .letter-card { padding: 25px; }
+            .poem-box { padding: 30px 20px; }
+            .poem-line { font-size: 17px; }
+            .counter-box { min-width: 70px; padding: 15px; }
+            .counter-number { font-size: 28px; }
+            .reason-item { padding: 18px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <div id="login-screen">
+        <div class="login-particles" id="loginParticles"></div>
+        <div class="login-container">
+            <div class="login-heart">💚🩷</div>
+            <h1 class="login-title">یه سوپرایز داری عشقم...</h1>
+            <p class="login-subtitle">رمز رو وارد کن تا سوپرایزتو ببینی 🤭</p>
+            <input type="password" class="password-input" id="passwordInput" placeholder="رمز عبور ✨" autofocus inputmode="numeric">
+            <button class="login-btn" onclick="checkPassword()">ورود به دنیای ما 💫</button>
+            <p class="login-error" id="loginError">رمز اشتباهه عزیزم! 🥺 یه بار دیگه فکر کن</p>
+        </div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+
+        <div class="floating-hearts" id="floatingHearts"></div>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="hero-content">
+                <div class="hero-emoji">💚</div>
+                <h1 class="hero-title">
+                    <span class="green">تو</span> <span class="white">تموم</span><br>
+                    <span class="pink">دنیای</span> <span class="white">منی</span> 🩷
+                </h1>
+                <p class="hero-subtitle">
+                    این سایت رو فقط و فقط برای تو ساختم، برای کسی که زندگیمو قشنگ کرد...
+                    <br>اسکرول کن پایین و سوپرایزتو ببین 💫
+                </p>
+            </div>
+            <div class="scroll-indicator"><span></span></div>
+        </section>
+
+        <!-- LOVE LETTERS -->
+        <section class="love-letters">
+            <h2 class="section-title reveal">
+                <span style="color: var(--pink-light);">نامه‌های</span>
+                <span style="color: var(--green-light);"> عاشقانه</span> 💌
+            </h2>
+
+            <div class="letters-grid">
+                <div class="letter-card reveal">
+                    <div class="letter-icon">🌙</div>
+                    <h3 class="letter-title">شب‌هایی که نیستی...</h3>
+                    <p class="letter-text">
+                        هر شبی که صدات رو نمی‌شنوم، ستاره‌ها هم انگار کم‌نورتر می‌شن.
+                        تو اون ماهی هستی که شب‌های تاریکم رو روشن می‌کنه.
+                        دلم برات تنگ می‌شه، حتی وقتی چند ساعت ازت دوری...
+                        تو نفس منی، تو همه‌ی دنیای منی. 💚
+                    </p>
+                </div>
+
+                <div class="letter-card reveal">
+                    <div class="letter-icon">🌅</div>
+                    <h3 class="letter-title">صبح‌هایی که با یاد تو شروع می‌شه</h3>
+                    <p class="letter-text">
+                        هر صبح که چشمامو باز می‌کنم، اولین فکرم تویی.
+                        لبخندت مثل آفتابه که از لای پرده می‌تابه.
+                        تو دلیل لبخند هر روز منی.
+                        خدا رو شکر می‌کنم که تو رو بهم داده... 🩷
+                    </p>
+                </div>
+
+                <div class="letter-card reveal">
+                    <div class="letter-icon">🦋</div>
+                    <h3 class="letter-title">وقتی کنارمی...</h3>
+                    <p class="letter-text">
+                        وقتی کنارمی انگار دنیا متوقف می‌شه.
+                        صدای خنده‌هات، نگاه‌های مهربونت، دستای گرمت...
+                        همه چیز کامل می‌شه. تو اون تیکه‌ی گمشده‌ی پازل زندگی منی
+                        که وقتی پیداش کردم، همه چی معنا گرفت. 💫
+                    </p>
+                </div>
+
+                <div class="letter-card reveal">
+                    <div class="letter-icon">🌺</div>
+                    <h3 class="letter-title">ممنونم که هستی</h3>
+                    <p class="letter-text">
+                        ممنونم که تو سخت‌ترین روزها کنارم موندی.
+                        ممنونم که با صبوریت عاشقونه‌هام رو تحمل کردی.
+                        ممنونم که بهترین اتفاق زندگیم شدی.
+                        تو فقط عشقم نیستی، تو بهترین دوستمی. ✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="gallery">
+            <h2 class="section-title reveal">
+                <span style="color: var(--green-light);">لحظه‌های</span>
+                <span style="color: var(--pink-light);"> ما دوتا</span> 📸
+            </h2>
+
+            <div class="gallery-grid">
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo1.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">🌹 اولین گل و شیرینی، بهترین خاطره</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo2.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">🤝 دستات تو دستام، آرامش دنیا</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo3.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">💙 یکی از بهترین لحظه‌های زندگیم</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo4.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">🌷 ناخن‌های قشنگت، دستای گرمت</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo5.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">🤍 پاک و معصوم، مثل خودت</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo6.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">⌚ یه عمر کنارت، دست تو دست</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+
+                <div class="gallery-item reveal" onclick="openLightbox(this)">
+                    <img src="photo7.jpg" alt="ما دوتا">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">🌸 آسمون آبی، گل‌های صورتی، عشق ما</p>
+                    </div>
+                    <div class="gallery-item-border"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS -->
+        <section class="reasons">
+            <h2 class="section-title reveal">
+                <span style="color: var(--pink-light);">دلایل</span>
+                <span style="color: var(--green-light);"> عاشقت بودنم</span> 💚
+            </h2>
+
+            <div class="reasons-list">
+                <div class="reason-item reveal">
+                    <div class="reason-number">۱</div>
+                    <p class="reason-text">چون خنده‌هات قشنگ‌ترین آهنگ دنیاست 🎵</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۲</div>
+                    <p class="reason-text">چون با تو هر لحظه مثل یه ماجراجویی جدیده 🌈</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۳</div>
+                    <p class="reason-text">چون وقتی ناراحتم، فقط صدای تو آرومم می‌کنه 🤍</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۴</div>
+                    <p class="reason-text">چون مهربون‌ترین آدم دنیایی و حتی خودت نمی‌دونی 🥺</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۵</div>
+                    <p class="reason-text">چون چشمات وقتی ذوق می‌کنی، برق می‌زنه ✨</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۶</div>
+                    <p class="reason-text">چون تنها کسی هستی که واقعاً منو درک می‌کنه 💚</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۷</div>
+                    <p class="reason-text">چون با تو بودن یعنی خوشبختی، یعنی آرامش، یعنی خونه 🏡</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۸</div>
+                    <p class="reason-text">چون هر روز بیشتر از دیروز عاشقت می‌شم 🩷</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۹</div>
+                    <p class="reason-text">چون تو اون آدمی هستی که قبلش فکر می‌کردم وجود نداره 💫</p>
+                </div>
+                <div class="reason-item reveal">
+                    <div class="reason-number">۱۰</div>
+                    <p class="reason-text">و هزارتا دلیل دیگه که تو یه عمر بهت می‌گم... 💚🩷</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- POEM -->
+        <section class="poem-section">
+            <h2 class="section-title reveal">
+                <span style="color: var(--green-light);">یه شعر</span>
+                <span style="color: var(--pink-light);"> برای تو</span> 🌹
+            </h2>
+
+            <div class="poem-box reveal">
+                <p class="poem-line">
+                    تو <span class="highlight-green">نفسِ</span> گرم زمستونی منی<br>
+                    تو <span class="highlight-pink">ستاره‌ی</span> شب تاریکی منی<br>
+                    <br>
+                    بی تو هر روزم <span class="highlight-green">پاییزه</span> بی بارون<br>
+                    با تو هر لحظه <span class="highlight-pink">بهاره</span> پر از جون<br>
+                    <br>
+                    تو رو <span class="highlight-green">خدا</span> نوشته بود برای من<br>
+                    تو تنها <span class="highlight-pink">عشقی</span> هستی تا ابد من<br>
+                    <br>
+                    💚🩷
+                </p>
+            </div>
+        </section>
+
+        <!-- PROMISES -->
+        <section class="promise-section">
+            <h2 class="section-title reveal">
+                <span style="color: var(--pink-light);">قول‌هایی</span>
+                <span style="color: var(--green-light);"> که بهت می‌دم</span> 🤞
+            </h2>
+
+            <div class="promise-cards">
+                <div class="promise-card reveal">
+                    <div class="promise-emoji">🛡️</div>
+                    <h3 class="promise-title">همیشه حمایتت می‌کنم</h3>
+                    <p class="promise-text">تو هر شرایطی، تو هر سختی‌ای، من کنارتم. محکم و استوار. هیچوقت تنهات نمی‌ذارم.</p>
+                </div>
+                <div class="promise-card reveal">
+                    <div class="promise-emoji">💝</div>
+                    <h3 class="promise-title">هر روز بیشتر دوستت دارم</h3>
+                    <p class="promise-text">عشقم بهت مثل رودخونه‌ست، هر روز بیشتر و عمیق‌تر می‌شه. هیچوقت تموم نمی‌شه.</p>
+                </div>
+                <div class="promise-card reveal">
+                    <div class="promise-emoji">🏠</div>
+                    <h3 class="promise-title">آیندمون رو می‌سازم</h3>
+                    <p class="promise-text">یه آینده‌ی قشنگ رو باهم می‌سازیم. پر از خنده، پر از عشق، پر از خاطره‌های خوب.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTER -->
+        <section class="counter-section">
+            <h2 class="section-title reveal">
+                <span style="color: var(--green-light);">شمارشگر</span>
+                <span style="color: var(--pink-light);"> عشق ما</span> ⏰
+            </h2>
+
+            <p class="counter-label reveal">از روزی که آشنا شدیم تا الان:</p>
+
+            <div class="counter-display reveal" id="counterDisplay">
+                <div class="counter-box">
+                    <div class="counter-number" id="days">۰</div>
+                    <div class="counter-unit">روز</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="hours">۰</div>
+                    <div class="counter-unit">ساعت</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="minutes">۰</div>
+                    <div class="counter-unit">دقیقه</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="seconds">۰</div>
+                    <div class="counter-unit">ثانیه</div>
+                </div>
+            </div>
+
+            <p class="counter-date reveal">📅 آشنایی ما: ۱۴۰۴/۰۴/۱۴</p>
+            <p class="counter-message reveal">... و هر ثانیه‌اش عاشقونه بوده 💚🩷</p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-heart">💚🩷</div>
+            <p class="footer-text">تا ابد مال تو‌ام ✨</p>
+            <p class="footer-sub">ساخته شده با عشق، فقط برای تو 💫</p>
+        </footer>
+
+        <div class="music-info" id="musicInfo">🎵 جونمی نوان</div>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+        <audio id="bgMusic" loop>
+            <source src="joonami-novan.mp3" type="audio/mpeg">
+        </audio>
+
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img src="" id="lightboxImg">
+    </div>
+
+    <script>
+        // ═══════════════════ PASSWORD: 1382 ═══════════════════
+        const SITE_PASSWORD = "1382";
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === SITE_PASSWORD) {
+                document.getElementById('login-screen').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-site').classList.add('visible');
+                    createFloatingHearts();
+                    startCounter();
+                    initReveal();
+                    // پخش اتوماتیک آهنگ
+                    setTimeout(() => {
+                        const audio = document.getElementById('bgMusic');
+                        audio.volume = 0.5;
+                        audio.play().then(() => {
+                            document.getElementById('musicBtn').classList.add('playing');
+                            document.getElementById('musicBtn').textContent = '🎶';
+                            isPlaying = true;
+                            showMusicInfo();
+                        }).catch(() => {
+                            console.log('پخش اتوماتیک نشد، روی دکمه بزن');
+                        });
+                    }, 500);
+                }, 800);
+            } else {
+                const error = document.getElementById('loginError');
+                error.classList.remove('show');
+                setTimeout(() => error.classList.add('show'), 10);
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').style.borderColor = '#ef4444';
+                setTimeout(() => {
+                    document.getElementById('passwordInput').style.borderColor = 'rgba(255,255,255,0.1)';
+                }, 2000);
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Login particles
+        (function() {
+            const container = document.getElementById('loginParticles');
+            const emojis = ['💚', '🩷', '✨', '💫', '🌸', '🍀', '💕', '🌿'];
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'login-particle';
+                p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (8 + Math.random() * 12) + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.fontSize = (14 + Math.random() * 16) + 'px';
+                container.appendChild(p);
+            }
+        })();
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const emojis = ['💚', '🩷', '✨', '🌸', '🍀', '💕'];
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'f-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (10 + Math.random() * 20) + 's';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (12 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // ═══════════════════ COUNTER: 1404/04/14 شمسی ═══════════════════
+        // تبدیل به میلادی: ۱۴۰۴/۰۴/۱۴ = 2025/07/05
+        const startDate = new Date(2025, 6, 5, 0, 0, 0); // ماه از 0 شروع میشه
+
+        function toPersianNum(num) {
+            const persianDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+            return num.toString().replace(/\d/g, d => persianDigits[d]);
+        }
+
+        function startCounter() {
+            function update() {
+                const now = new Date();
+                const diff = now - startDate;
+
+                if (diff < 0) {
+                    document.getElementById('days').textContent = '۰';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = toPersianNum(days);
+                document.getElementById('hours').textContent = toPersianNum(hours);
+                document.getElementById('minutes').textContent = toPersianNum(minutes);
+                document.getElementById('seconds').textContent = toPersianNum(seconds);
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        function initReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.15 });
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        function openLightbox(item) {
+            const img = item.querySelector('img');
+            if (img) {
+                document.getElementById('lightboxImg').src = img.src;
+                document.getElementById('lightbox').classList.add('active');
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // ═══════════════════ MUSIC ═══════════════════
+        let isPlaying = false;
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            const audio = document.getElementById('bgMusic');
+            
+            if (isPlaying) {
+                audio.pause();
+                btn.classList.remove('playing');
+                btn.textContent = '🎵';
+                isPlaying = false;
+            } else {
+                audio.volume = 0.5;
+                audio.play();
+                btn.classList.add('playing');
+                btn.textContent = '🎶';
+                isPlaying = true;
+                showMusicInfo();
+            }
+        }
+
+        function showMusicInfo() {
+            const info = document.getElementById('musicInfo');
+            info.classList.add('show');
+            setTimeout(() => info.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+</html>
